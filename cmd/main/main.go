@@ -10,6 +10,10 @@ import (
 	"go-gin-postgres/internal/routes"
 )
 
+// @title           Users Management API
+// @version         1.0
+// @description     REST API for managing company users. Built with Gin + PostgreSQL using domain-based architecture.
+// @BasePath        /api/v1
 func main() {
 	// Load environment variables
 	if err := config.LoadEnv(); err != nil {

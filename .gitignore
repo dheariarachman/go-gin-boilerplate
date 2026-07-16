@@ -2,6 +2,7 @@
 .env
 .env.local
 .env.*.local
+.env.testing
 
 # Go
 *.go~
@@ -26,6 +27,3 @@ bin/
 
 # Logs
 *.log
-
-# Dependencies
-go.sum

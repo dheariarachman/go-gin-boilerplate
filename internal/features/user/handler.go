@@ -16,6 +16,18 @@ func NewHandler(service Service) *Handler {
 	return &Handler{service: service}
 }
 
+// CreateUser godoc
+// @Summary      Create a user
+// @Description  Create a new company user
+// @Tags         users
+// @Accept       json
+// @Produce      json
+// @Param        user  body      CreateUserRequest  true  "User payload"
+// @Success      201   {object}  utils.Response
+// @Failure      400   {object}  utils.Response
+// @Failure      409   {object}  utils.Response
+// @Failure      500   {object}  utils.Response
+// @Router       /users [post]
 func (h *Handler) CreateUser(c *gin.Context) {
 	var req CreateUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -44,6 +56,16 @@ func (h *Handler) CreateUser(c *gin.Context) {
 	utils.RespondCreated(c, "User created successfully", response)
 }
 
+// GetUser godoc
+// @Summary      Get a user
+// @Description  Get a single user by ID
+// @Tags         users
+// @Produce      json
+// @Param        id   path      string  true  "User ID (UUID)"
+// @Success      200  {object}  utils.Response
+// @Failure      400  {object}  utils.Response
+// @Failure      404  {object}  utils.Response
+// @Router       /users/{id} [get]
 func (h *Handler) GetUser(c *gin.Context) {
 	id, err := uuid.Parse(c.Param("id"))
 	if err != nil {
@@ -68,6 +90,14 @@ func (h *Handler) GetUser(c *gin.Context) {
 	utils.RespondOK(c, "User retrieved successfully", response)
 }
 
+// ListUsers godoc
+// @Summary      List users
+// @Description  List all company users
+// @Tags         users
+// @Produce      json
+// @Success      200  {object}  utils.Response
+// @Failure      500  {object}  utils.Response
+// @Router       /users [get]
 func (h *Handler) ListUsers(c *gin.Context) {
 	users, err := h.service.ListUsers()
 	if err != nil {
@@ -89,6 +119,18 @@ func (h *Handler) ListUsers(c *gin.Context) {
 	utils.RespondOK(c, "Users retrieved successfully", responses)
 }
 
+// UpdateUser godoc
+// @Summary      Update a user
+// @Description  Update an existing user by ID
+// @Tags         users
+// @Accept       json
+// @Produce      json
+// @Param        id    path      string             true  "User ID (UUID)"
+// @Param        user  body      UpdateUserRequest  true  "User payload"
+// @Success      200   {object}  utils.Response
+// @Failure      400   {object}  utils.Response
+// @Failure      404   {object}  utils.Response
+// @Router       /users/{id} [put]
 func (h *Handler) UpdateUser(c *gin.Context) {
 	id, err := uuid.Parse(c.Param("id"))
 	if err != nil {
@@ -119,6 +161,16 @@ func (h *Handler) UpdateUser(c *gin.Context) {
 	utils.RespondOK(c, "User updated successfully", response)
 }
 
+// DeleteUser godoc
+// @Summary      Delete a user
+// @Description  Delete a user by ID
+// @Tags         users
+// @Produce      json
+// @Param        id   path      string  true  "User ID (UUID)"
+// @Success      200  {object}  utils.Response
+// @Failure      400  {object}  utils.Response
+// @Failure      500  {object}  utils.Response
+// @Router       /users/{id} [delete]
 func (h *Handler) DeleteUser(c *gin.Context) {
 	id, err := uuid.Parse(c.Param("id"))
 	if err != nil {

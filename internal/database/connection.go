@@ -20,8 +20,8 @@ func InitDB() (*sql.DB, error) {
 		return nil, fmt.Errorf("failed to ping database: %w", err)
 	}
 
-	db.SetMaxOpenConns(25)
-	db.SetMaxIdleConns(5)
+	db.SetMaxOpenConns(config.AppConfig.DB.MaxOpenConns)
+	db.SetMaxIdleConns(config.AppConfig.DB.MaxIdleConns)
 
 	return db, nil
 }

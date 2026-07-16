@@ -29,7 +29,7 @@ internal/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Go 1.21+
+- Go 1.23+
 - PostgreSQL 15+
 - Docker & Docker Compose (optional)
 
@@ -66,11 +66,27 @@ The API will be available at `http://localhost:8080`
 
 ## 🧪 Running Tests
 
+Tests run against an isolated environment loaded from `.env.testing` (copy from
+`.env.testing.example` and point `DB_NAME` at a dedicated test database):
+
 ```bash
+cp .env.testing.example .env.testing
 make test
 ```
 
 ## 📚 API Documentation
+
+Interactive Swagger UI is served (when `SWAGGER_ENABLED=true`) at:
+
+```
+http://localhost:8080/api/docs/index.html
+```
+
+Regenerate the spec after changing handler annotations:
+
+```bash
+make swagger
+```
 
 ### Health Check
 ```http
@@ -152,11 +168,9 @@ make docker-down
 
 ## 📋 Database Migrations
 
-Migrations are stored in the `migrations/` directory. Add new migrations as SQL files.
-
-Example: `002_create_products_table.sql`
-
-Register them in `internal/database/migrations.go`
+Migrations are defined as SQL string constants in `internal/database/migrations.go`
+and run automatically at startup (see `RunMigrations`). To add a migration, declare
+a new constant and append it to the `migrations` slice in `RunMigrations`.
 
 ## 🔧 Configuration
 
@@ -165,6 +179,7 @@ Environment variables can be set in `.env` file:
 ```env
 PORT=8080
 ENVIRONMENT=development
+SWAGGER_ENABLED=true
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
@@ -179,6 +194,7 @@ DB_SSL_MODE=disable
 - **lib/pq** - PostgreSQL driver
 - **google/uuid** - UUID generation
 - **joho/godotenv** - Environment variables
+- **swaggo/swag** + **swaggo/gin-swagger** - OpenAPI/Swagger docs
 
 ## 🏆 Best Practices
 
